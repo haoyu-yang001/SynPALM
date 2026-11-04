@@ -27,7 +27,7 @@ cands[kind != "always included" & startsWith(kind, "ICD"), `:=`(type = "binary (
                                                                   description = variable)]
 fwrite(cands, paste0(OUT, "predictors_candidates.csv"))
 
-prot <- names(fread("data/df_allUKB_eur1.tsv", nrows = 0))[49:2964]
+prot <- names(fread("data/df_allUKB_eur1.tsv", nrows = 0))[49:2968]   # all 2,916 proteins
 sel <- rbindlist(lapply(prot, function(p) {
   f <- sprintf("results/allukb_protein_pQTL_european_discovery/%s/%s_selected_features_by_fold%s.rds", p, p, TAG)
   if (!file.exists(f)) return(NULL)
@@ -40,7 +40,8 @@ sel <- rbindlist(lapply(prot, function(p) {
           data.table(protein = p, fold = k, variable = x[[k]]$cov_dis, kind = "ICD-10", rank = seq_along(x[[k]]$cov_dis)))
   }))
 }))
-stopifnot(all(sel[kind == "continuous", variable] %in% cand), all(sel[kind == "ICD-10", variable] %in% icd))
+stopifnot(all(sel[kind == "continuous", variable] %in% cand), all(sel[kind == "ICD-10", variable] %in% icd),
+          uniqueN(sel$protein) == 2916L)   # 2,920 columns, 2,916 analysed proteins
 fwrite(sel, paste0(OUT, "predictors_selected_by_fold.csv.gz"))
 nf <- uniqueN(sel[, .(protein, fold)])
 fq <- sel[, .(share_of_protein_folds = .N / nf), by = .(variable, kind)][order(-share_of_protein_folds)]

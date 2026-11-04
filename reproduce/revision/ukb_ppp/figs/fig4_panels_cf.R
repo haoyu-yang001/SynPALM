@@ -321,11 +321,16 @@ print(disease_summary)
 ## other proteins: additional vs Obs-GWAS associations)
 cnt <- as.data.frame(counts_5e08)
 cnt$extra <- pmax(cnt$syn_count - cnt$obs_count, 0)
+## difference_per_protein (Syn-PALM minus Obs-GWAS) is the value shown in Fig 4E and the text;
+## extra_per_protein (mean of the excess, truncated at 0) is what the Fisher test uses;
+## shown_in_Fig4E marks the 15 groups with the largest total difference (plotted below)
+fig4e_groups <- disease_summary$disease[order(disease_summary$total_syn_count - disease_summary$total_obs_count, decreasing = TRUE)[1:15]]
 disease_rates <- map_df(names(results_list), function(d) {
   m <- cnt[cnt$protein_short_name %in% results_list[[d]], ]
   r <- cnt[!cnt$protein_short_name %in% results_list[[d]], ]
   data.frame(disease = d, proteins = nrow(m), syn = sum(m$syn_count), obs = sum(m$obs_count),
              syn_per_protein = mean(m$syn_count), obs_per_protein = mean(m$obs_count),
+             difference_per_protein = mean(m$syn_count - m$obs_count), shown_in_Fig4E = d %in% fig4e_groups,
              extra_per_protein = mean(m$extra), ratio = sum(m$syn_count) / sum(m$obs_count),
              fisher_p = fisher.test(matrix(c(sum(m$extra), sum(m$obs_count), sum(r$extra), sum(r$obs_count)), 2))$p.value,
              odds_ratio = unname(fisher.test(matrix(c(sum(m$extra), sum(m$obs_count), sum(r$extra), sum(r$obs_count)), 2))$estimate))
@@ -648,7 +653,7 @@ p_right <- ggplot(protein_counts, aes(y = gene_pos_cum, x = display_count)) +
         axis.text.y = element_blank(),
         axis.ticks.y = element_blank(),
         plot.margin = margin(l = 0, r = 20, t = 10, b = 10)) +
-  labs(x = "No. of \nsignificant variants")
+  labs(x = "No. of primary\nassociations")
 
 # ==========================================
 # 7. 拼接与导出 (Patchwork)
@@ -1049,7 +1054,7 @@ p_right <- ggplot(protein_counts, aes(x = gene_pos_cum, y = display_count)) +
   
   labs(
     x = "Protein Position (Chromosome)",
-    y = "No. of significant variants"
+    y = "No. of primary associations"
   )
 
 p_right

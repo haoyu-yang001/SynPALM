@@ -5,7 +5,10 @@
 ## Outputs in results/table_results_cf_noPRS_noPC/:
 ##   gain_by_rho_strata.csv  proteins, loci and SNPs of Syn-PALM vs Obs-GWAS by rho bin
 ##   category_rates.csv      per Olink panel: proteins, loci per protein (both methods),
-##                           additional loci per protein, and a test of whether the
+##                           difference_per_protein = Syn-PALM minus Obs-GWAS loci per
+##                           protein (the value in Fig 4D and the text),
+##                           extra_per_protein = mean of max(Syn-PALM - Obs-GWAS, 0), the
+##                           excess used by the tests below, and a test of whether the
 ##                           additional loci are over-represented in the panel
 ##                           (Poisson GLM of additional loci on panel with the Obs-GWAS
 ##                           loci as exposure, and a Fisher test of panel vs the rest)
@@ -36,6 +39,7 @@ per[pm, on = .(key = key), panel4 := i.panel4]
 per[, extra := pmax(syn_loci - obs_loci, 0)]
 cr <- per[!is.na(panel4), .(proteins = .N, syn_loci = sum(syn_loci), obs_loci = sum(obs_loci), extra_loci = sum(extra),
                             syn_loci_per_protein = mean(syn_loci), obs_loci_per_protein = mean(obs_loci),
+                            difference_per_protein = mean(syn_loci - obs_loci),
                             extra_per_protein = mean(extra), median_rho = median(rho_oof)), by = panel4]
 fit <- glm(extra ~ 0 + panel4 + offset(log(obs_loci + 1)), family = quasipoisson, data = per[!is.na(panel4)])
 cr[, fisher_p := sapply(panel4, function(pnl) {

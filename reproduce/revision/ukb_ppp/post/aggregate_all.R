@@ -77,7 +77,7 @@ web <- rbindlist(lapply(THR, function(t) {
   if (!nrow(u)) return(NULL)
   u <- unique(u, by = c("protein", "rsid"))
   data.table(chr = u$chr, rsid = u$rsid, POS38 = u$POS38, REF = u$REF, ALT = u$ALT,
-             EA = u$A1,
+             A1 = u$A1, A2 = u$A2,   # A1 = effect allele of the betas
              SynGWAS_hat_beta = u$SynSurrG_hat_beta, SynGWAS_sd_hat_beta = sqrt(u$SynSurrG_var_hat_beta),
              SynGWAS_pvalues = fmt_p(u$SynSurrG_negative_log10_pvalues),
              ObsGWAS_hat_beta = u$ObsG_hat_beta, ObsGWAS_sd_hat_beta = sqrt(u$ObsG_var_hat_beta),
@@ -92,7 +92,7 @@ fwrite(web, paste0(WEB, "significant_loci_v2geno_all_cf_noPRS_noPC.csv"))
 ## the same table in the portal's format (columns, file name and threshold values
 ## of hyyang_hufeng/SynGWAS_summary_results/significant_loci_v2geno_all_crossfit_noPRS.csv),
 ## next to the per-protein summary statistics written by post_protein.R
-portal <- copy(web)[, c("EA", "cis_trans") := NULL]
+portal <- copy(web)[, cis_trans := NULL]   # keeps A1/A2: the betas refer to A1, not ALT
 portal[, chr := as.integer(chr)]
 portal[, threshold := 10^(-as.numeric(as.character(-log10(threshold))))]   # old: exponent parsed from file names
 fwrite(portal, "results/web_SynGWAS_summary_results_cf_noPRS_noPC/significant_loci_v2geno_all_crossfit_noPRS.csv")

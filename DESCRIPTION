@@ -1,5 +1,5 @@
 Package: SynPALM
-Title: Synthetic Phenotype Assisted Linear Mixed Models Improve
+Title: Synthetic Phenotype Assisted Linear Mixed Models Increase
        Proteome-Wide Genetic Discovery in Incomplete Biobank Data
 Version: 0.1.1.9000
 Authors@R: person("Haoyu", "Yang", email = "haoyuyang@hsph.harvard.edu", role = c("aut", "cre"))

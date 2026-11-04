@@ -167,13 +167,13 @@ put("Table1", t1o, "Table 1",
 ## Table 2: height ablation (ablation_results/v2geno_main_results_crossfit_clusterfold)
 ######################################################################################
 t2 <- fread("ablation_results/v2geno_main_results_crossfit_clusterfold/table_counts_5e-8.csv")
-t2o <- t2[, .(missing_rate_pct = 100 * missing_rate, OracleGWAS_findings = OracleG,
+t2o <- t2[, .(missing_rate = missing_rate, OracleGWAS_findings = OracleG,
               SynPALM_findings = SynSurrG_findings_num, SynPALM_overlap = SynSurrG_overlapped, SynPALM_overlap_pct = SynSurrG_overlapped_prob,
               SynPALM_additional = SynSurrG_add_num, ObsGWAS_findings = ObsG_findings_num, ObsGWAS_overlap = ObsG_overlapped,
               ObsGWAS_overlap_pct = ObsG_overlapped_prob, ObsGWAS_additional = ObsG_add_num, rho_oof_synthetic_height = rho_oof)]
 put("Table2", t2o, "Table 2",
     "Height ablation in the UK Biobank: numbers of genome-wide significant SNPs (P < 5e-8, autosomes) of Oracle-GWAS, Syn-PALM and Obs-GWAS at each masking rate, the overlap with Oracle-GWAS and the additional SNPs.",
-    c(missing_rate_pct = "share of the height values masked (%)", OracleGWAS_findings = "significant SNPs of Oracle-GWAS (all height values)",
+    c(missing_rate = "share of the height values masked (as in Table 2)", OracleGWAS_findings = "significant SNPs of Oracle-GWAS (all height values)",
       SynPALM_findings = "significant SNPs of Syn-PALM", SynPALM_overlap = "of which also significant in Oracle-GWAS",
       SynPALM_overlap_pct = "overlap as % of the Oracle-GWAS SNPs", SynPALM_additional = "significant in Syn-PALM but not in Oracle-GWAS",
       ObsGWAS_findings = "significant SNPs of Obs-GWAS", ObsGWAS_overlap = "of which also significant in Oracle-GWAS",
@@ -207,7 +207,7 @@ f4d[, `:=`(difference = primary_assoc_SynPALM - primary_assoc_ObsGWAS)]
 f4d[, difference_per_protein := round(difference / proteins, 2)]
 f4d <- f4d[order(-primary_assoc_SynPALM)]
 put("Fig4d", f4d, "Figure 4D",
-    "Primary associations (P < 5e-8) of Syn-PALM and Obs-GWAS summed over the proteins of each Olink functional category; the label of each bar gives the number of proteins and the additional Syn-PALM associations per protein.",
+    "Primary associations (P < 5e-8) of Syn-PALM and Obs-GWAS summed over the proteins of each Olink functional category; the label of each bar gives the number of proteins and the difference in primary associations per protein (Syn-PALM minus Obs-GWAS).",
     c(category = "Olink Explore functional category (panels I and II combined)", proteins = "number of proteins in the category",
       primary_assoc_SynPALM = "sum of the primary associations of Syn-PALM (bar)", primary_assoc_ObsGWAS = "sum of the primary associations of Obs-GWAS (bar)",
       difference = "Syn-PALM minus Obs-GWAS", difference_per_protein = "difference / proteins (in parentheses)"))
@@ -301,7 +301,7 @@ win[, label_Fig5A_top := fifelse(window %in% top11, fifelse(primary_assoc > 250,
 f4a <- win[, .(window, window_start_cum, window_end_cum, pos_cum, chromosomes, first_variant, last_variant, primary_assoc,
                bar_height_plotted, distinct_proteins, most_frequent_lead_variant, label_gene, label_Fig4A, label_Fig5A_top)]
 put("Fig4a", f4a, "Figure 4A (and top panel of Figure 5A)",
-    "Syn-PALM primary associations (P < 5e-8; 24,053) counted in 5-Mb windows of the concatenated autosomes (bar height, capped at 250 in the figure). Hotspots with more than 250 associations (the 11 largest) are labelled by the nearest protein-coding gene (UCSC knownGene hg38) of the most frequent lead variant of the window, with the count. Each protein contributes at most a few lead variants to a window, so the count is close to the number of associated proteins (distinct_proteins). Cumulative coordinate = GRCh38 position + chromosome offset (Fig5a_chr_offsets).",
+    "Syn-PALM primary associations (P < 5e-8; 24,053) counted in 5-Mb windows of the concatenated autosomes (bar height, capped at 250 in the figure). The 11 largest windows (all with more than 250 associations) are labelled by the nearest protein-coding gene (UCSC knownGene hg38) of the most frequent lead variant of the window, with the count. Each protein contributes at most a few lead variants to a window, so the count is close to the number of associated proteins (distinct_proteins). Cumulative coordinate = GRCh38 position + chromosome offset (Fig5a_chr_offsets).",
     c(window = "window index, floor(cumulative position / 5 Mb)", window_start_cum = "window start (cumulative bp)", window_end_cum = "window end (cumulative bp)",
       pos_cum = "mean cumulative position of the variants in the window (bar position)", chromosomes = "chromosome(s) of the variants in the window",
       first_variant = "chr:position (GRCh38) of the first variant in the window", last_variant = "chr:position (GRCh38) of the last variant in the window",
@@ -333,7 +333,7 @@ f5a <- pdf_[order(as.integer(chr), POS38, protein_short_name),
             .(protein = toupper(protein_short_name), rsid, chr, POS38, A1, A2, gene_chr, gene_pos, cis_trans,
               qtl_pos_cum, gene_pos_cum, neglog10P_SynPALM, beta_SynPALM, se_SynPALM, neglog10P_ObsGWAS, beta_ObsGWAS, se_ObsGWAS)]
 put("Fig5a", f5a, "Figure 5A (main panel)",
-    "All 24,053 Syn-PALM primary associations (P < 5e-8, clumped within +-1 Mb, MHC excluded): lead variant position (x) against the position of the gene encoding the protein (y), cis (within 1 Mb of the gene, red) or trans (green), point size -log10 P of Syn-PALM. Summary statistics of Syn-PALM and Obs-GWAS at the lead variant are included. The top and right panels are those of Figure 4A (sheet Fig4a) and Figure 4B (sheet Fig4b).",
+    "All 24,053 Syn-PALM primary associations (P < 5e-8, clumped within +-1 Mb, MHC excluded): lead variant position (x) against the position of the gene encoding the protein (y), cis (within 1 Mb of the gene, red) or trans (turquoise), point size -log10 P of Syn-PALM. Summary statistics of Syn-PALM and Obs-GWAS at the lead variant are included. The top and right panels are those of Figure 4A (sheet Fig4a) and Figure 4B (sheet Fig4b).",
     c(protein = "protein", rsid = "lead variant", chr = "chromosome of the variant", POS38 = "position of the variant (GRCh38)",
       A1 = "effect allele", A2 = "other allele", gene_chr = "chromosome of the encoding gene", gene_pos = "position of the encoding gene (GRCh38)",
       cis_trans = "Cis (same chromosome, < 1 Mb from the gene) or Trans (colour)", qtl_pos_cum = "cumulative variant position (x)",
@@ -428,7 +428,7 @@ lead_lab <- rbindlist(lapply(c(ObsG = "Obs-GWAS", SynG = "Syn-PALM"), function(m
 }))
 print(lead_lab)
 f5c <- pv[ObsG_negative_log10_pvalues >= 3 | SynSurrG_negative_log10_pvalues >= 3 | rsid %in% lead_lab$rsid,
-          .(rsid, chr, POS38, REF, ALT, neglog10P_SynPALM = SynSurrG_negative_log10_pvalues, beta_SynPALM = SynSurrG_hat_beta,
+          .(rsid, chr, POS38, A1, A2, neglog10P_SynPALM = SynSurrG_negative_log10_pvalues, beta_SynPALM = SynSurrG_hat_beta,
             se_SynPALM = sqrt(SynSurrG_var_hat_beta), neglog10P_ObsGWAS = ObsG_negative_log10_pvalues, beta_ObsGWAS = ObsG_hat_beta,
             se_ObsGWAS = sqrt(ObsG_var_hat_beta))][order(chr, POS38)]
 f5c[, `:=`(lead_SynPALM_label = lead_lab[method == "Syn-PALM"]$gene[match(rsid, lead_lab[method == "Syn-PALM"]$rsid)],
@@ -437,7 +437,7 @@ cat(sprintf("Fig 5C: %d of %d variants kept\n", nrow(f5c), nrow(pv)))
 put("Fig5c", f5c, "Figure 5C",
     sprintf("Manhattan plots of GDF15 (Syn-PALM, left; Obs-GWAS, right): summary statistics of the %s variants with P < 1e-3 in either analysis (the lead variants of the genome-wide significant loci, P < 5e-8, are labelled by their nearest gene). The plots show all %s directly genotyped variants analysed; the full summary statistics of GDF15 (and of all 2,916 proteins) are available on the Syn-PALM web portal %s.",
             format(nrow(f5c), big.mark = ","), format(nrow(pv), big.mark = ","), PORTAL),
-    c(rsid = "variant", chr = "chromosome", POS38 = "position (GRCh38)", REF = "reference allele", ALT = "alternative (effect) allele",
+    c(rsid = "variant", chr = "chromosome", POS38 = "position (GRCh38)", A1 = "effect allele", A2 = "other allele",
       neglog10P_SynPALM = "-log10 P of Syn-PALM (y, left plot)", beta_SynPALM = "effect estimate of Syn-PALM", se_SynPALM = "standard error of Syn-PALM",
       neglog10P_ObsGWAS = "-log10 P of Obs-GWAS (y, right plot)", beta_ObsGWAS = "effect estimate of Obs-GWAS", se_ObsGWAS = "standard error of Obs-GWAS",
       lead_SynPALM_label = "gene label of a Syn-PALM lead variant (red, left plot)", lead_ObsGWAS_label = "gene label of an Obs-GWAS lead variant (red, right plot)"))

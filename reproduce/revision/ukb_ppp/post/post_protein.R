@@ -38,7 +38,9 @@ keep <- auto & !is.na(X$POS38) & !(X$chr == 6 & X$POS38 >= 25.5e6 & X$POS38 <= 3
 ## web portal summary statistics
 WEB <- "results/web_SynGWAS_summary_results_cf_noPRS_noPC/"
 dir.create(WEB, showWarnings = FALSE)
-web <- X[auto & !is.na(POS38), .(rsid, chr = as.integer(chr), POS38, REF, ALT,
+## A1 = effect allele of every beta (BEDMatrix counts copies of the .bim A1);
+## it equals REF, not ALT, for ~15% of the variants
+web <- X[auto & !is.na(POS38), .(rsid, chr = as.integer(chr), POS38, REF, ALT, A1, A2,
           SynSurrG_negative_log10_pvalues, SynSurrG_hat_beta, SynSurrG_var_hat_beta,
           ObsG_negative_log10_pvalues, ObsG_hat_beta, ObsG_var_hat_beta)]
 stopifnot(!is.unsorted(web$chr))   # .bim (GRCh37) order, as in the portal files

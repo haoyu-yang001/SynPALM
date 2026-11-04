@@ -13,6 +13,7 @@
 ##             independent replication); matched by rsid.
 ## For Syn-PALM loci without an Obs-GWAS locus within +-1 Mb ("Syn-PALM-only"),
 ## the Obs-GWAS P value, effect estimate and SE at the lead SNP.
+## A1 is the effect allele of both betas (A2 the other allele).
 ##   Rscript external_validation.R <task> <n_task>     per-protein rows
 ##   Rscript external_validation.R summarize            pooled summary
 suppressPackageStartupMessages({ library(data.table) })
@@ -59,7 +60,7 @@ if (args[1] != "summarize") {
       lo[, `:=`(in_catalog = mapply(function(c, x) near(c, x, data.table(chr = cm$cchr, POS38 = cm$cpos)), as.character(chr), POS38),
                 sun_sig = if (!is.null(sun)) sun$LOG10P[match(rsid, sun$rsid)] >= -log10(5e-8) else NA,
                 only = !mapply(function(c, x) near(c, x, other), as.character(chr), POS38))]
-      rows[[m]] <- lo[, .(protein = p, method = m, rsid, chr, POS38, only, in_catalog, sun_sig,
+      rows[[m]] <- lo[, .(protein = p, method = m, rsid, chr, POS38, A1, A2, only, in_catalog, sun_sig,
                           SynSurrG_nlp = SynSurrG_negative_log10_pvalues, ObsG_nlp = ObsG_negative_log10_pvalues,
                           SynSurrG_beta = SynSurrG_hat_beta, ObsG_beta = ObsG_hat_beta,
                           SynSurrG_se = sqrt(SynSurrG_var_hat_beta), ObsG_se = sqrt(ObsG_var_hat_beta),

@@ -16,7 +16,7 @@ source("code/funcs_v2.R")
 
 K          <- 5
 FOLD_SEED  <- 20260813        # report this in the Methods
-OUT        <- "data/crossfit_folds_K5_afr.rds"
+OUT        <- "data/crossfit_folds_K5.rds"
 
 ## ---- GRM ------------------------------------------------------------
 sgrm <- get(load("<GRM_DIR>/grmout_nRandomSNPs_0.sGRM.RData"))
@@ -27,11 +27,11 @@ eids_sGRM <- colnames(sgrm)
 
 ## ---- analysis cohort -------------------------------------------------
 ## Under cross-fitting the analysis set is the SAME for every protein:
-## the full post-QC afr cohort. Nothing is held out for training.
-df_all_variables_afr_orignal <- fread(
-  "data/extracted_pheno_data528_afr.tsv", sep = "\t", header = TRUE, data.table = FALSE)
+## the full post-QC European (White British) cohort. Nothing is held out for training.
+df_all_variables_eur_orignal <- fread(
+  "data/extracted_pheno_data528_eur.tsv", sep = "\t", header = TRUE, data.table = FALSE)
 
-common_ids   <- eids_sGRM[eids_sGRM %in% df_all_variables_afr_orignal$eid]
+common_ids   <- eids_sGRM[eids_sGRM %in% df_all_variables_eur_orignal$eid]
 analysis_eid <- common_ids                       # this ordering is used everywhere
 index_all    <- match(as.character(analysis_eid), eids_sGRM)
 GRM          <- sgrm[index_all, index_all]

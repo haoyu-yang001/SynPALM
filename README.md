@@ -161,7 +161,7 @@ the simulation is on the standardised scale, so they differ by `1 / sd(G)`.
 
 ### Expected run time
 
-About 20 seconds on one core of a Linux cluster node (R 4.4.1), most of it in
+About 25 seconds on one core of a Linux cluster node (R 4.4.1), most of it in
 the five random forests.
 
 ---
@@ -206,7 +206,10 @@ fit$accuracy               # synthetic vs measured protein, per fold and overall
 `fit$results` has, per variant, `chr`, `pos`, `effect_allele` (the counted
 allele), `other_allele`, `af`, `n_missing`, for each method `_beta`, `_se`,
 `_p` and `_log10p`, and `rho_oof`. Missing genotypes are mean-imputed
-(`2 * af`) before testing; `n_missing` counts them.
+(`2 * af`) before testing; `n_missing` counts them. (The UK Biobank analysis of the
+manuscript, `reproduce/revision/ukb_ppp/pipeline/step2_protein_fast.R`, instead set
+the few missing genotypes, median 0.23% per variant, to zero copies of the counted
+allele, as stated in its Methods.)
 
 `fit$accuracy` measures how well the synthetic phenotype reproduces the
 protein. The forest is 5-fold cross-fitted, so every measured individual is
@@ -285,13 +288,16 @@ Note which ones require `independent_indices`:
 
 ### Expected wall time at scale
 
-In the manuscript analysis, covering 575,236 directly genotyped autosomal variants in
-402,086 individuals, variance component estimation (step 1) took 3.14 minutes on
-a single CPU core, and each subsequent per-variant association test took 0.22
-seconds. Because step 1 is computed once per protein and the SNP-invariant matrix
-quantities are shared across variants, parallelising the per-variant tests across
-100 threads reduced the total runtime to approximately 24 minutes per protein
-(3 minutes for the null model and 21 minutes for the scan).
+In the manuscript analysis (591,558 directly genotyped variants, 402,086
+individuals), the vectorised scan used for the reported results
+(`reproduce/revision/ukb_ppp/pipeline/step2_protein_fast.R`) fitted the null models
+of a protein in about 4 minutes and tested all variants with Syn-PALM, Obs-GWAS,
+SynSurr and Obs in about 3.5 hours on 4 cores (about 0.09 core-seconds per variant
+for the four tests). With an earlier per-variant implementation, variance component
+estimation took 3.14 minutes on a single core and each Syn-PALM test 0.22 seconds.
+Because the null model is fitted once per protein and the SNP-invariant matrix
+quantities are shared across variants, proteins and blocks of variants can be run in
+parallel on a standard cluster.
 
 The per-variant cost of 4.2 ms in the demo reflects its much smaller cohort.
 
@@ -344,9 +350,9 @@ MIT License. See [LICENSE](LICENSE) and [LICENSE.md](LICENSE.md).
 ## Citation
 
 Yang, H., Wang, R., Song, S., and Lin, X. Synthetic Phenotype Assisted Linear
-Mixed Models Improve Proteome-Wide Genetic Discovery in Incomplete Biobank Data.
+Mixed Models Increase Proteome-Wide Genetic Discovery in Incomplete Biobank Data.
 Under review at *Nature Communications* (manuscript NCOMMS-26-058511-T).
 
-Archived release used during peer review: Zenodo, DOI [10.5281/zenodo.21782545](https://doi.org/10.5281/zenodo.21782545) (tag `v0.1.1`).
+Earlier archived release (before the revision): Zenodo, DOI [10.5281/zenodo.21782545](https://doi.org/10.5281/zenodo.21782545) (tag `v0.1.1`).
 
 Summary statistics are browsable at <https://syn-palm.genohub.org/>.
