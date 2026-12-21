@@ -60,7 +60,7 @@ used. All scripts skip outputs that already exist, so interrupted arrays can be 
 | *Trans* hubs | `ukb_ppp/post/trans_hubs.R` |
 | Split-sample replication, Table S12 | `ukb_ppp/pipeline/split_validation_crossfit.R`, `ukb_ppp/post/summarize_split.R` |
 | Permutation QQ plot, Fig. S18 | `ukb_ppp/pipeline/step2_protein_fast_jointperm.R`, `ukb_ppp/post/qq_permuted.R` |
-| Prediction accuracy, Fig. S16, Table S11 | `ukb_ppp/figs/prediction_r2_figure.R`, `ukb_ppp/post/aggregate_all.R` |
+| Prediction accuracy, Fig. S16, Table S11 | `ukb_ppp/post/collect_rho_oof.R` (writes `results/rho_oof_cf_noPRS_noPC.rds`), then `ukb_ppp/figs/prediction_r2_figure.R`; `ukb_ppp/post/aggregate_all.R` |
 | Supp. Section S7.4, Table S14 (fold seeds, number of predictors) | `ukb_ppp/sens/make_folds_seed.R`, `select_sens.R`, `step1_sens.R`, `step2_sens.R`, `summarize_sens.R` |
 | Supp. Section S7.5, Table S15 (replication by discovery $P$ band) | `ukb_ppp/post/additional_loci_replication.R` |
 | Supp. Table S16 (labelled vs unlabelled individuals) | `ukb_ppp/post/labelled_balance.R` |
