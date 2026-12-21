@@ -44,7 +44,7 @@ used. All scripts skip outputs that already exist, so interrupted arrays can be 
 | Fig. 2A (bias / robustness) | `simulations/power_bias_rho075_rev1.R`, `merge_power_bias_rev1.R`, `plot_for_point_robustness_rev1.R` |
 | Fig. 2B, Table 1, Supp. Figs S2–S4 (type I error) | `simulations/typeIerror_rev1.R`, `analyze_t1e_rev1.R`, `plot_fig2b_rev1.R`, `table1_tex_rev1.py` |
 | Fig. 2C, Fig. 3, Supp. Figs S5–S7 (power) | `simulations/power_bias_rho075_rev1.R`, `power_analysis_kinsetting_plots_rev1.R` |
-| Supp. Section S3.2, Table S3, Fig. S8 (SNPs affecting only the synthetic phenotype) | `simulations/alphaG_rev1.R`, `analyze_alphaG_vc_rev1.R` |
+| Supp. Section S3.2, Table S3, Fig. S8 (SNPs affecting only the synthetic phenotype) | `simulations/alphaG_rev1.R`, `analyze_alphaG_vc_rev1.R`; the 2×10⁸-test row (type I error at 1e-7): setting 1, arrays 101–460 with `ALPHAG_SYN_ONLY=1` (Syn-PALM only), pooled by `simulations/analyze_alphaG_t1e7_rev1.R` |
 | Table S1, Supp. Section S3.3, Fig. S9 (genetic vs residual sharing) | `simulations/rep_sims_rev1.R` (S36), `analyze_rep_rev1.R`, `plot_sharing_rev1.R` |
 | Supp. Section S3.4, Table S4 (proportion of related individuals) | `simulations/rep_sims_rev1.R` (S4), `analyze_rep_rev1.R` |
 | Supp. Section S3.5, Table S5 (missing at random) | `simulations/rep_sims_rev1.R` (S5), `analyze_rep_rev1.R`; designs with a variable outside the surrogates and refits with the true variance components: `simulations/rep_sims_mar_rev1.R`, `analyze_mar_rev1.R`; all run and summarised with `SIM_HER=1e-3` (per-SNP heritability 0.1%) |

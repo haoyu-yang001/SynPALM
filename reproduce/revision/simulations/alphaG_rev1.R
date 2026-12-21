@@ -15,6 +15,9 @@
 ## inflation could only come through the variance components; the script also
 ## records max |stat(S) - stat(S - alpha g)| for the first SNPs as a check.
 ##   Rscript alphaG_rev1.R <setting> <array> [n_rep=20]
+## ALPHAG_SYN_ONLY=1 (environment): Syn-PALM only (no ObsG, SynSurr, refit or invariance check),
+## output to results_rev1/S2_synonly/. Used with arrays > 100 (new seeds, same formula) to add
+## tests of the alpha SNPs of setting 1 for the type I error at 1e-7.
 setwd("<PROJECT_DIR>")
 suppressMessages({ source("code/funcs_v2.R"); source("code/fastscan/funcs_fastscan.R")
                    source("simulation_code/rev1/sim_dgp_rev1.R") })
@@ -35,7 +38,8 @@ coh <- make_cohort(n_all, prop_related = 1, r = 0.5)
 V_S <- vc$Gm[2, 2] + vc$Em[2, 2]; V_T <- vc$Gm[1, 1] + vc$Em[1, 1]
 alpha <- sqrt(st$h_a * V_S / (2 * maf * (1 - maf)))
 
-OUT <- "simulation_code/results_rev1/S2/"
+syn_only <- Sys.getenv("ALPHAG_SYN_ONLY", "0") == "1"
+OUT <- if (syn_only) "simulation_code/results_rev1/S2_synonly/" else "simulation_code/results_rev1/S2/"
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 out_file <- sprintf("%ssetting_%02d_array_%03d.rds", OUT, setting, array_id)
 if (file.exists(out_file)) quit(save = "no")
@@ -82,13 +86,16 @@ for (k in seq_len(n_rep)) {
   mydf <- make_mydf(coh, Y, Sv, x, lab)
   ind <- one_per_family(coh)
   syn <- add_fastscan_cache(SynSurrG_typeIerror_step1(mydf))
-  obs <- ObsG_typeIerror_step1(mydf)
-  ssr <- add_fastscan_cache(SynSurr_typeIerror_step1(mydf, ind))
+  if (!syn_only) {
+    obs <- ObsG_typeIerror_step1(mydf)
+    ssr <- add_fastscan_cache(SynSurr_typeIerror_step1(mydf, ind))
+  }
   score <- function(G, type) {
     out <- NULL
     for (b0 in seq(1L, ncol(G), by = 500L)) {
       Gb <- G[, b0:min(ncol(G), b0 + 499L), drop = FALSE]
-      out <- rbind(out, cbind(
+      out <- rbind(out, if (syn_only) cbind(
+        SynSurrG = score_test_SynSurrG_fast(Gb, syn)$negative_log10_pval_SynSurrG) else cbind(
         SynSurrG = score_test_SynSurrG_fast(Gb, syn)$negative_log10_pval_SynSurrG,
         ObsG     = score_test_ObsG_multiply(Gb, obs)$negative_log10_pval_ObsG,
         SynSurr  = score_test_SynSurrG_fast(Gb, ssr, subset = ind, label = "SynSurr")$negative_log10_pval_SynSurr))
@@ -99,7 +106,7 @@ for (k in seq_len(n_rep)) {
   ## per-SNP refit of the variance components for the first alpha SNPs
   W0 <- cbind(1, x)
   ra$SynSurrG_refit <- NA_real_
-  for (j in seq_len(min(n_refit, st$K))) {
+  for (j in seq_len(if (syn_only) 0L else min(n_refit, st$K))) {
     v  <- mom_vc(mydf$Y_obs, Sv, cbind(W0, Ga[, j]))
     pj <- add_fastscan_cache(step1_fixed(mydf, vc_fixed = v))
     ra$SynSurrG_refit[j] <- score_test_SynSurrG_fast(Ga[, j, drop = FALSE], pj)$negative_log10_pval_SynSurrG
