@@ -43,13 +43,15 @@ vc <- if (is.na(g("rho_g", NA))) vc_from_total(g("rho_tot", 0.5)) else {
   re <- (g("rho_tot", 0.5) * sqrt(0.98 * 0.41) - g("rho_g", NA) * 0.7 * 0.4) / (0.7 * 0.5)
   vc_from_rho(g("rho_g", NA), re) }
 pve_x  <- if (study == "S5") 0.10 else 0
-her    <- 5e-4
+## per-SNP heritability; SIM_HER (environment) overrides it, results then go to <study>_her<value>/
+her    <- as.numeric(Sys.getenv("SIM_HER", "5e-4"))
+her_tag <- if (her == 5e-4) "" else paste0("_her", format(her, scientific = TRUE))
 n_snp  <- 20L
 n_null <- if (study == "S5") 200L else 0L
 n_all  <- round(n_obs0 / (1 - miss))
 coh <- make_cohort(n_all, prop_related = prop, r = 0.5)
 
-OUT <- sprintf("simulation_code/results_rev1/%s/", study)
+OUT <- sprintf("simulation_code/results_rev1/%s%s/", study, her_tag)
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 out_file <- sprintf("%ssetting_%02d_array_%03d.rds", OUT, setting, array_id)
 if (file.exists(out_file)) quit(save = "no")

@@ -45,11 +45,12 @@ S <- switch(study,
 st <- S[setting, , drop = FALSE]
 miss <- st$miss; lab_type <- st$label
 vc <- vc_from_total(st$rho_tot)
-pve_x <- 0.10; her <- 5e-4; n_snp <- 20L; n_null <- 200L
+pve_x <- 0.10; her <- as.numeric(Sys.getenv("SIM_HER", "5e-4"));   # SIM_HER: see rep_sims_rev1.R
+her_tag <- if (her == 5e-4) "" else paste0("_her", format(her, scientific = TRUE)); n_snp <- 20L; n_null <- 200L
 n_all <- round(n_obs0 / (1 - miss))
 coh <- make_cohort(n_all, prop_related = 1, r = 0.5)
 
-OUT <- sprintf("simulation_code/results_rev1/S5/%s/", c(S5W = "mar_w", S5V = "true_vc")[[study]])
+OUT <- sprintf("simulation_code/results_rev1/S5%s/%s/", her_tag, c(S5W = "mar_w", S5V = "true_vc")[[study]])
 dir.create(OUT, recursive = TRUE, showWarnings = FALSE)
 out_file <- sprintf("%ssetting_%02d_array_%03d.rds", OUT, setting, array_id)
 if (file.exists(out_file)) quit(save = "no")

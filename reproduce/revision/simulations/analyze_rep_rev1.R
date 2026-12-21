@@ -7,7 +7,10 @@
 suppressPackageStartupMessages({ library(data.table) })
 setwd("<PROJECT_DIR>")
 R <- "simulation_code/results_rev1/"
-for (study in c("S36", "S4", "S5")) {
+## SIM_HER (environment), as in rep_sims_rev1.R: summarise the S5 runs with that per-SNP heritability
+her <- as.numeric(Sys.getenv("SIM_HER", "5e-4"))
+her_tag <- if (her == 5e-4) "" else paste0("_her", format(her, scientific = TRUE))
+for (study in if (her_tag == "") c("S36", "S4", "S5") else paste0("S5", her_tag)) {
   files <- list.files(paste0(R, study), "^setting_\\d+_array_\\d+\\.rds$", full.names = TRUE)
   files <- files[as.integer(sub(".*_array_(\\d+)\\.rds", "\\1", files)) <= 500]   # drop test arrays
   if (!length(files)) next

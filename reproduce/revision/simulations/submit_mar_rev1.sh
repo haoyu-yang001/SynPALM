@@ -10,7 +10,7 @@
 #SBATCH --time=0-06:00
 BASE=<PROJECT_DIR>
 if [ -z "$SLURM_ARRAY_TASK_ID" ]; then
-  sbatch --job-name=rev1_${1}_s$2 --array=${3:-1}-${4:-20} --export=ALL,STUDY=$1,SET=$2,NREP=${5:-25} "$0"; exit 0
+  sbatch --job-name=rev1_${1}_s$2${SIM_HER:+_her$SIM_HER} --array=${3:-1}-${4:-20} --export=ALL,STUDY=$1,SET=$2,NREP=${5:-25} "$0"; exit 0
 fi
 module load R/4.4.1-fasrc01
 MK=<INTEL_ONEAPI_DIR>/mkl/2024.2/lib/intel64

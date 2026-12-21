@@ -47,7 +47,7 @@ used. All scripts skip outputs that already exist, so interrupted arrays can be 
 | Supp. Section S3.2, Table S3, Fig. S8 (SNPs affecting only the synthetic phenotype) | `simulations/alphaG_rev1.R`, `analyze_alphaG_vc_rev1.R` |
 | Table S1, Supp. Section S3.3, Fig. S9 (genetic vs residual sharing) | `simulations/rep_sims_rev1.R` (S36), `analyze_rep_rev1.R`, `plot_sharing_rev1.R` |
 | Supp. Section S3.4, Table S4 (proportion of related individuals) | `simulations/rep_sims_rev1.R` (S4), `analyze_rep_rev1.R` |
-| Supp. Section S3.5, Table S5 (missing at random) | `simulations/rep_sims_rev1.R` (S5), `analyze_rep_rev1.R`; designs with a variable outside the surrogates and refits with the true variance components: `simulations/rep_sims_mar_rev1.R`, `analyze_mar_rev1.R` |
+| Supp. Section S3.5, Table S5 (missing at random) | `simulations/rep_sims_rev1.R` (S5), `analyze_rep_rev1.R`; designs with a variable outside the surrogates and refits with the true variance components: `simulations/rep_sims_mar_rev1.R`, `analyze_mar_rev1.R`; all run and summarised with `SIM_HER=1e-3` (per-SNP heritability 0.1%) |
 | Supp. Section S3.6, Table S6 (relatives split between labelled and unlabelled sets; POP-GWAS) | `simulations/typeIerror_split_rev1.R`, `analyze_t1e_rev1.R` (`T1E_DIR`) |
 | Supp. Section S5, Table S10, Figs S11–S12 (UK Biobank genotypes) | `simulations/true_geno_typeIerror_calgeno_rev1.R`, `true_geno_power_rho075_rev1.R`, `analyze_true_geno_rev1.R` |
 | Supp. Section S6, Figs S14–S15 (variance components, MoM vs REML vs BOLT-REML) | `simulations/variance_components_rev1.R`, `analyze_alphaG_vc_rev1.R` |

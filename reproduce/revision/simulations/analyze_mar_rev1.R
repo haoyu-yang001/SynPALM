@@ -9,7 +9,10 @@
 ## Writes simulation_code/results_rev1/S5/summary_mar_w.csv, summary_true_vc.csv.
 suppressPackageStartupMessages({ library(data.table) })
 setwd("<PROJECT_DIR>")
-R <- "simulation_code/results_rev1/S5/"
+## SIM_HER (environment), as in rep_sims_rev1.R: summarise the S5 runs with that per-SNP heritability
+her <- as.numeric(Sys.getenv("SIM_HER", "5e-4"))
+her_tag <- if (her == 5e-4) "" else paste0("_her", format(her, scientific = TRUE))
+R <- sprintf("simulation_code/results_rev1/S5%s/", her_tag)
 nrep_expect <- 25L; narr_expect <- 20L
 
 read_set <- function(fs) {
@@ -71,8 +74,8 @@ for (sub in c("mar_w", "true_vc")) {
 }
 
 ## MCAR rows of S5W vs Table S5 (results_rev1/summary_S5.csv), difference in units of its MC SE
-if (!is.null(res$mar_w) && file.exists("simulation_code/results_rev1/summary_S5.csv")) {
-  s5 <- fread("simulation_code/results_rev1/summary_S5.csv")[label == "random"]
+if (!is.null(res$mar_w) && file.exists(sprintf("simulation_code/results_rev1/summary_S5%s.csv", her_tag))) {
+  s5 <- fread(sprintf("simulation_code/results_rev1/summary_S5%s.csv", her_tag))[label == "random"]
   w  <- res$mar_w[label == "random"]
   cmp <- merge(w[, .(miss, method, bias_new = bias, sd_new = emp_sd, n_new = n_est, pow_new = power_5e8, t1e_new = t1e_1e3)],
                s5[, .(miss, method, bias_S5 = bias, sd_S5 = emp_sd, n_S5 = n_est, pow_S5 = power_5e8, t1e_S5 = t1e_1e3)],
