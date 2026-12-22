@@ -47,8 +47,8 @@ used. All scripts skip outputs that already exist, so interrupted arrays can be 
 | Supp. Section S3.2, Table S3, Fig. S8 (SNPs affecting only the synthetic phenotype) | `simulations/alphaG_rev1.R`, `analyze_alphaG_vc_rev1.R`; the 2×10⁸-test row (type I error at 1e-7): setting 1, arrays 101–460 with `ALPHAG_SYN_ONLY=1` (Syn-PALM only), pooled by `simulations/analyze_alphaG_t1e7_rev1.R` |
 | Table S1, Supp. Section S3.3, Fig. S9 (genetic vs residual sharing) | `simulations/rep_sims_rev1.R` (S36), `analyze_rep_rev1.R`, `plot_sharing_rev1.R` |
 | Supp. Section S3.4, Table S4 (proportion of related individuals) | `simulations/rep_sims_rev1.R` (S4), `analyze_rep_rev1.R` |
-| Supp. Section S3.5, Table S5 (missing at random) | `simulations/rep_sims_rev1.R` (S5), `analyze_rep_rev1.R`; designs with a variable outside the surrogates and refits with the true variance components: `simulations/rep_sims_mar_rev1.R`, `analyze_mar_rev1.R`; all run and summarised with `SIM_HER=1e-3` (per-SNP heritability 0.1%) |
-| Supp. Section S3.6, Table S6 (relatives split between labelled and unlabelled sets; POP-GWAS) | `simulations/typeIerror_split_rev1.R`, `analyze_t1e_rev1.R` (`T1E_DIR`) |
+| Supp. Section S3.5, Table S5 (missing at random) | `simulations/rep_sims_rev1.R` (S5), `analyze_rep_rev1.R`; designs with a variable outside the surrogates and refits with the true variance components: `simulations/rep_sims_mar_rev1.R`, `analyze_mar_rev1.R`; all run and summarised with `SIM_HER=1e-3` (per-SNP heritability 0.1%) ; labelling on the synthetic phenotype combined with variants that act only on it ($\alpha_G\neq0$): `simulations/mar_alphaG_rev1.R`, `submit_mar_alphaG_rev1.sh`, `analyze_mar_alphaG_rev1.R` |
+| Supp. Section S3.6, Table S6 (relatives split between labelled and unlabelled sets; POP-GWAS) | `simulations/typeIerror_split_rev1.R`, `analyze_t1e_rev1.R` (`T1E_DIR`) ; Table S6b (POP-GWAS in its original form, POP-TOOLS 1.0 and 1.1): `simulations/typeIerror_popfail_rev1.R`, `submit_popfail_rev1.sh`, `analyze_popfail_rev1.R` (`typeIerror_split_popdefault_rev1.R`, `submit_popdefault_rev1.sh`: the same POP-GWAS variants in the random-labelling design) |
 | Supp. Section S5, Table S10, Figs S11–S12 (UK Biobank genotypes) | `simulations/true_geno_typeIerror_calgeno_rev1.R`, `true_geno_power_rho075_rev1.R`, `analyze_true_geno_rev1.R` |
 | Supp. Section S6, Figs S14–S15 (variance components, MoM vs REML vs BOLT-REML) | `simulations/variance_components_rev1.R`, `analyze_alphaG_vc_rev1.R` |
 | Height ablation (main-text table and Supp. Section S4) | `height_ablation/*.R` |
@@ -64,9 +64,10 @@ used. All scripts skip outputs that already exist, so interrupted arrays can be 
 | Supp. Section S7.4, Table S14 (fold seeds, number of predictors) | `ukb_ppp/sens/make_folds_seed.R`, `select_sens.R`, `step1_sens.R`, `step2_sens.R`, `summarize_sens.R` |
 | Supp. Section S7.5, Table S15 (replication by discovery $P$ band) | `ukb_ppp/post/additional_loci_replication.R` |
 | Supp. Table S16 (labelled vs unlabelled individuals) | `ukb_ppp/post/labelled_balance.R` |
-| Supp. Section S7.7, Table S17 (POP-GWAS and labelled-only analyses in the UKB-PPP) | `ukb_ppp/realpop/cross_relatedness.R`, `step2_realpop.R`, `summarize_realpop.R` |
+| Supp. Section S7.7, Table S17 (POP-GWAS and labelled-only analyses in the UKB-PPP) | `ukb_ppp/realpop/cross_relatedness.R`, `step2_realpop.R`, `summarize_realpop.R` ; POP-GWAS original form and with the POP-TOOLS 1.1 overlap correction: `popdefault_realpop.R` |
 | Supp. Section S7.8, Table S18 (variance components constrained to be positive semi-definite, REML refits) | `ukb_ppp/post/compare_tau_cf.R`, `ukb_ppp/vcrefit/*.R` |
 | Supp. Section S7.9, Table S19 (semi-synthetic simulation) | `simulations/semisyn/*.R` |
+| Supp. Section S7.10, Table S20 (synthetic phenotype vs retained relatives, unrelated subset) | `ukb_ppp/post/unrelated_decomposition.R`, `unrelated_nlab.R` |
 | Supp. Section S2.2 (relative Frobenius norm for LEP) | `ukb_ppp/post/lep_frobenius_cf.R` |
 | Effect alleles A1/A2 added to the web-portal files (one-off patch) | `ukb_ppp/post/patch_web_alleles.R` |
 | Supplementary Data 1 | `ukb_ppp/post/category_and_rho_strata.R` (`category_rates.csv`), `ukb_ppp/figs/fig4_panels_cf.R` (`disease_group_rates.csv`) |
